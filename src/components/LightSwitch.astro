@@ -1,0 +1,12 @@
+---
+import off from '../assets/switch/off.webp';
+import on from '../assets/switch/on.webp';
+---
+
+<div class="light-switch">
+  <button type="button" role="switch" aria-checked="true" aria-label="電燈" id="light-switch">
+    <img class="switch-on" src={on.src} alt="" width={on.width / 4} height={on.height / 4} />
+    <img class="switch-off" src={off.src} alt="" width={off.width / 4} height={off.height / 4} />
+    <span class="switch-glow"></span>
+  </button>
+</div>

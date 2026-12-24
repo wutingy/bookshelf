@@ -21,6 +21,10 @@ const { title, current, category } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title ? `${title}｜Tin’s bookshelf` : 'Tin’s bookshelf'}</title>
     <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
+    <script is:inline define:vars={{ isHome: current === 'home' }}>
+      if (isHome && !location.search && sessionStorage.getItem('light') !== 'on') document.documentElement.classList.add('dark');
+      else sessionStorage.setItem('light', 'on');
+    </script>
   </head>
   <body>
     <a class="skip" href="#main">跳到主要內容</a>

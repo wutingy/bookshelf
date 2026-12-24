@@ -1,10 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import BookGroup from '../components/BookGroup.astro';
+import LightSwitch from '../components/LightSwitch.astro';
 import ShelfObject from '../components/ShelfObject.astro';
 import { getShelves, href, inGroups, shelfLabel } from '../lib/books';
-import { homeObjects } from '../lib/images';
+import { homeLamp, homeObjects } from '../lib/images';
 
+const lamp = homeLamp();
 const objects = homeObjects();
 let next = 0;
 const shelves = (await getShelves()).flatMap(({ name, sections }) => sections.map(({ sub, books }) => ({
@@ -12,12 +14,13 @@ const shelves = (await getShelves()).flatMap(({ name, sections }) => sections.ma
   label: shelfLabel(name, sub),
   groups: inGroups(books, 8).map((group) => {
     const i = next++;
-    return { books: group, lean: i % 2 === 0 && group.length > 3, object: objects[i] };
+    return { books: group, lean: i % 2 === 0 && group.length > 3, hasSwitch: i === 0, object: objects[i - 1] };
   }),
 })));
 ---
 
 <Layout current="home">
+  <div class="lamp"><img src={lamp.src} alt="" width={lamp.width} height={lamp.height} /></div>
   <main id="main" class="wall">
     <h1 class="visually-hidden">書櫃</h1>
     <p class="status" role="status" id="status"></p>
@@ -25,12 +28,13 @@ const shelves = (await getShelves()).flatMap(({ name, sections }) => sections.ma
       {
         shelves.map(({ name, label, groups }) => (
           <li class="shelf" data-shelf={name}>
-            {groups.map(({ books, lean, object }, i) => (
+            {groups.map(({ books, lean, hasSwitch, object }, i) => (
               <>
                 <div class="group">
                   {i === 0 && <h2 class="shelf-label">{label}</h2>}
                   <BookGroup books={books} lean={lean} />
                 </div>
+                {hasSwitch && <LightSwitch />}
                 {object && <ShelfObject object={object} />}
               </>
             ))}
@@ -38,9 +42,46 @@ const shelves = (await getShelves()).flatMap(({ name, sections }) => sections.ma
         ))
       }
     </ul>
+    {/* Inline so the switch is in place before the first paint: in the dark it is the only thing you see. */}
+    <script is:inline>
+      window.placeSwitch = () => {
+        const items = [...document.querySelectorAll('.shelves :is(.group, .object, .light-switch)')];
+        for (const item of items) item.style.order = '';
+        const shown = items.filter((item) => item.offsetHeight);
+        const from = items.findIndex((item) => item.matches('.light-switch'));
+        if (!shown.includes(items[from]) || !matchMedia('(min-width: 761px)').matches) return;
+        const rowEnd = shown[0].getBoundingClientRect().bottom - 8;
+        const last = shown.filter((item) => item.matches('.object') && item.getBoundingClientRect().top < rowEnd).at(-1);
+        const to = items.indexOf(last);
+        if (to < from) return;
+        items.forEach((item, i) => (item.style.order = i === from ? to : i === to ? from : i));
+      };
+      placeSwitch();
+    </script>
   </main>
   <footer class="footer"><a href={href('/credits/')}>素材來源</a></footer>
 </Layout>
+
+<script>
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>('#light-switch')!;
+
+  function setLight(on: boolean) {
+    root.classList.toggle('dark', !on);
+    button.setAttribute('aria-checked', String(on));
+    sessionStorage.setItem('light', on ? 'on' : 'off');
+  }
+
+  button.setAttribute('aria-checked', String(!root.classList.contains('dark')));
+  button.addEventListener('click', () => setLight(root.classList.contains('dark')));
+  // Keyboard focus would otherwise land on links nobody can see in the dark.
+  document.addEventListener('focusin', (e) => {
+    if (root.classList.contains('dark') && e.target !== button) setLight(true);
+  });
+  addEventListener('popstate', () => {
+    if (location.search && root.classList.contains('dark')) setLight(true);
+  });
+</script>
 
 <script>
   import { matches } from '../lib/search';
@@ -60,6 +101,7 @@ const shelves = (await getShelves()).flatMap(({ name, sections }) => sections.ma
   function tidy() {
     const all = document.querySelectorAll<HTMLElement>('.object');
     for (const object of all) object.classList.remove('no-room');
+    (window as unknown as { placeSwitch(): void }).placeSwitch();
     for (const object of all) {
       const before = [...object.closest('.shelf')!.querySelectorAll<HTMLElement>('.book:not([hidden])')]
         .filter((book) => book.compareDocumentPosition(object) & Node.DOCUMENT_POSITION_FOLLOWING)

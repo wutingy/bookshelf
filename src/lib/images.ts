@@ -25,6 +25,8 @@ function toObject(name: string, scale = 1): ShelfObject {
   return { src: image.src, width: Math.round((image.width / 2) * scale), height: Math.round((image.height / 2) * scale), hanging: config.hanging.includes(name) };
 }
 
+export const homeLamp = () => toObject(config.lamp);
+
 export function homeObjects(): ShelfObject[] {
   const scales: Record<string, number> = config.homeScale;
   return config.home.map((name) => toObject(name, scales[name]));
