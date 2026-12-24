@@ -5,6 +5,7 @@ import BookGroup from '../../components/BookGroup.astro';
 import Cover from '../../components/Cover.astro';
 import ShelfObject from '../../components/ShelfObject.astro';
 import { categoryHref, getShelves, href, inGroups, shelfLabel, tagHref, type Book } from '../../lib/books';
+import { formatReadDate } from '../../lib/read-date';
 import { objectsOf } from '../../lib/images';
 
 export async function getStaticPaths() {
@@ -23,7 +24,7 @@ interface Props {
   others: Book[];
 }
 const { book, others } = Astro.props;
-const { title, author, publisher, year, category, subcategory, tags } = book.data;
+const { title, author, publisher, year, category, subcategory, tags, finished } = book.data;
 const hasIntro = Boolean(book.body?.trim());
 const { Content } = await render(book);
 const [middle, end] = objectsOf(book);
@@ -41,6 +42,7 @@ const [left = [], right = []] = inGroups(others, 5);
         {publisher && <div><dt>出版社</dt><dd>{publisher}</dd></div>}
         {year && <div><dt>年份</dt><dd>{year}</dd></div>}
         <div><dt>分類</dt><dd><a href={categoryHref(category)}>{shelfLabel(category, subcategory)}</a></dd></div>
+        {finished && <div><dt>閱讀日期</dt><dd>{formatReadDate(finished)}</dd></div>}
         {tags.length > 0 && <div><dt>標籤</dt><dd class="tags">{tags.map((t) => <a href={tagHref(t)}>{t}</a>)}</dd></div>}
       </dl>
       {hasIntro && <div class="intro"><Content /></div>}

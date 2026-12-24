@@ -22,11 +22,11 @@ npm run book:add -- --slug the-little-prince --title 小王子 --author 聖修�
 
 ### 選填欄位
 
-- `finished`：讀完的年份。使用者有提到才填，不要推測
+- `finished`：閱讀日期，單頁會顯示。寫 `2024`、`2024-05` 或 `2024-05-03`，知道多少寫多少。使用者有提到才填，不要推測，沒填就不顯示
 - `reread: true`：重讀過
 - `object`：單頁最下面那排書旁邊的器皿，沒填會自動挑兩件。做法見 `src/assets/objects/README.md`
 
-`finished` 可以用 `--finished 2024` 傳入，另外兩個直接加在書的檔案裡。
+`finished` 可以用 `--finished 2024-05` 傳入，另外兩個直接加在書的檔案裡。
 
 ## 還沒決定的事
 

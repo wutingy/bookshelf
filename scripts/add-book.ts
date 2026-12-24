@@ -4,6 +4,7 @@ import { parseArgs } from 'node:util';
 import sharp from 'sharp';
 import { stringify } from 'yaml';
 import { COLOR_NAMES, FORMATS } from '../src/lib/spine.ts';
+import { readDate } from '../src/lib/read-date.ts';
 import { coverColor } from './cover-color.ts';
 import { BOOKS_DIR, COVERS_DIR, fail, readBooks, readCategories, readSubcategories } from './files.ts';
 
@@ -21,7 +22,7 @@ try {
 }
 const v = values;
 const need = (name: 'slug' | 'title' | 'author' | 'category') => v[name]?.trim() || fail(`缺少 --${name}`);
-const int = (name: 'year' | 'pages' | 'finished') => {
+const int = (name: 'year' | 'pages') => {
   if (v[name] === undefined) return undefined;
   return /^[1-9]\d*$/.test(v[name]) ? Number(v[name]) : fail(`--${name} 要是正整數`);
 };
@@ -55,7 +56,7 @@ const data = {
   subcategory: v.sub,
   tags: [...new Set((v.tags ?? '').split(/[,，、]/).map((t) => t.trim()).filter(Boolean))],
   pages: int('pages'),
-  finished: int('finished'),
+  finished: v.finished === undefined ? undefined : (readDate(v.finished) ?? fail('--finished 要寫成 2024、2024-05 或 2024-05-03')),
   format: oneOf('format', FORMATS),
   spineColor: oneOf('spine-color', COLOR_NAMES),
   coverColor: v.cover ? await coverColor(v.cover).catch((e: Error) => fail(`讀不到封面圖：${e.message}`)) : undefined,

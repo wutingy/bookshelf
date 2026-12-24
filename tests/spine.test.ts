@@ -4,6 +4,7 @@ import sharp from 'sharp';
 import { pickObjects } from '../src/lib/pick-object.ts';
 import { coverColor } from '../scripts/cover-color.ts';
 import { matches, normalize } from '../src/lib/search.ts';
+import { formatReadDate, readDate } from '../src/lib/read-date.ts';
 import { inSections } from '../src/lib/sections.ts';
 import { contrast, hexToRgb, nearestColor, PALETTE, paintOf, spineOf, type ColorName } from '../src/lib/spine.ts';
 
@@ -102,4 +103,11 @@ test('小分類照設定的順序分區，沒填的放最後，空的不出現',
   const books = [book('翻譯'), book(), book('台灣'), book('翻譯')];
   assert.deepEqual(inSections(books, ['台灣', '中國', '翻譯']).map((s) => [s.sub, s.books.length]), [['台灣', 1], ['翻譯', 2], [undefined, 1]]);
   assert.equal(inSections([book(), book()]).length, 1);
+});
+
+test('閱讀日期可以只寫年、寫到月或寫到日，不存在的日期不收', () => {
+  assert.equal(formatReadDate(readDate(2024)!), '2024 年');
+  assert.equal(formatReadDate(readDate('2024-05')!), '2024 年 5 月');
+  assert.equal(formatReadDate(readDate(new Date('2024-05-03'))!), '2024 年 5 月 3 日');
+  for (const bad of ['2024-13', '2024-02-30', '去年', '24', '']) assert.equal(readDate(bad), null, bad);
 });

@@ -3,6 +3,7 @@ import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 import categories from './data/categories.json';
 import subcategories from './data/subcategories.json';
+import { readDate } from './lib/read-date';
 import { COLOR_NAMES, FORMATS } from './lib/spine';
 
 const text = z.string().trim().min(1);
@@ -23,7 +24,11 @@ const books = defineCollection({
     spineColor: z.enum(COLOR_NAMES).optional(),
     coverColor: z.enum(COLOR_NAMES).optional(),
     object: text.optional(),
-    finished: z.number().int().min(1900).max(2100).optional(),
+    finished: z
+      .union([z.number(), z.string(), z.date()])
+      .refine((v) => readDate(v) !== null, '閱讀日期要寫成 2024、2024-05 或 2024-05-03')
+      .transform((v) => readDate(v)!)
+      .nullish(),
     reread: z.boolean().default(false),
     sample: z.boolean().default(false),
   }).refine((b) => !b.subcategory || (subcategories as Record<string, string[]>)[b.category]?.includes(b.subcategory), '這個分類底下沒有這個小分類'),
