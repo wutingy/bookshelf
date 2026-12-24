@@ -1,4 +1,4 @@
-# Tin Bookshelf
+# Tin’s bookshelf
 
 把看過的書做成一個線上書櫃。公開網站，但主要是給自己看的，不做 SEO。
 
@@ -76,7 +76,7 @@ Figma 只留 L、單頁和材質。其他版本 2026-12-24 已從畫布移除，
 - 窗戶有一面可以往上捲的竹簾
 - 窗邊放一張瑞典直桿椅（直橫木背），平視角度，參考 [references/chairs](references/README.md#椅子) 的 02；沒有地毯，要不要靠枕之後再說
 - 滑過書背的資訊小卡先移出首頁，之後再處理
-- Logo：手剪黑塊字 TIN，站在層板上。頁首用 `src/assets/logo/tin-wide.svg`，分頁圖示是 `public/favicon.svg`
+- Logo：左邊一格書櫃、右邊「書」字，下面小字 Tin’s bookshelf，黑色部分疊舊牆材質。在 `src/components/Logo.astro`，分頁圖示是 `public/favicon.svg`
 - 字型：單頁書名用霞鶩文楷 TC，其他文字一律用黑體（Noto Sans TC）
 - 初版的顆粒與毛邊是 Figma 效果，可以個別關掉，之後可能換成另外產的材質圖
 

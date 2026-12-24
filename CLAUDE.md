@@ -1,4 +1,4 @@
-# Tin Bookshelf
+# Tin’s bookshelf
 
 Astro 靜態網站。架構見 `docs/architecture.md`，視覺與需求見 `README.md`。
 

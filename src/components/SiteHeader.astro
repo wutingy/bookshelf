@@ -1,5 +1,5 @@
 ---
-import Logo from '../assets/logo/tin-wide.svg';
+import Logo from './Logo.astro';
 import { categoryHref, getShelves, href } from '../lib/books';
 
 interface Props {
@@ -11,7 +11,7 @@ const shelves = await getShelves();
 ---
 
 <header class="header">
-  <a class="site-name" href={href('/')} aria-label="Tin Bookshelf"><Logo aria-hidden="true" /></a>
+  <a class="site-name" href={href('/')} aria-label="Tin's bookshelf"><Logo /></a>
   <nav class="nav" aria-label="分類">
     <a href={href('/')} data-filter-category="" aria-current={current === 'home' ? 'true' : undefined}>全部</a>
     {shelves.map(({ name }) => <a href={categoryHref(name)} data-filter-category={name} aria-current={name === category ? 'true' : undefined}>{name}</a>)}
