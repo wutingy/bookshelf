@@ -25,7 +25,8 @@ a { color: inherit; }
 .room { position: relative; overflow-x: clip; min-height: 100vh; display: flex; flex-direction: column; }
 
 .header { position: relative; display: grid; grid-template-columns: calc(var(--col) - var(--left)) 1fr auto; align-items: center; padding: 13px var(--right) 14px var(--left); min-height: 107px; background: url('../assets/shelf/rail.webp') left bottom / max(100%, 1452px) 14px no-repeat; }
-.site-name { font: 700 32px/1.3 var(--title); text-decoration: none; justify-self: start; }
+.site-name { justify-self: start; }
+.site-name svg { display: block; width: auto; height: 54px; }
 .nav { display: flex; flex-wrap: wrap; gap: 0 23px; padding-right: 38px; }
 .nav a { position: relative; text-decoration: none; padding: 9px 0; white-space: nowrap; }
 .nav-tags { margin-left: auto; }
@@ -127,7 +128,7 @@ a { color: inherit; }
 @media (max-width: 760px) {
   :root { --left: 20px; --right: 20px; }
   .header { min-height: 0; padding: 18px 20px 26px; }
-  .site-name { font-size: 26px; }
+  .site-name svg { height: 44px; }
   .nav { gap: 0 16px; margin-top: 6px; font-size: 15px; }
   .nav a { padding: 7px 0; }
   .nav a::after { height: 3px; }
