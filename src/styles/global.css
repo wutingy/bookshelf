@@ -47,6 +47,7 @@ a { color: inherit; }
 .group { position: relative; }
 .shelf-label { position: absolute; top: 260px; left: 0; margin: 0; color: var(--on-board); font: 500 16px/1.5 var(--sans); white-space: nowrap; }
 .books { display: flex; flex-wrap: wrap; gap: 0 2px; }
+.shelves .spine { zoom: 0.85; }
 .book { height: var(--row); padding-bottom: 35px; display: flex; align-items: flex-end; }
 .book a { display: block; text-decoration: none; transition: transform 0.18s ease-out; }
 .book a:is(:hover, :focus-visible) { transform: translateY(-8px); }
