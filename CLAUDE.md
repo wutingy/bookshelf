@@ -28,6 +28,16 @@ npm run book:add -- --slug the-little-prince --title 小王子 --author 聖修�
 
 `finished` 可以用 `--finished 2024-05` 傳入，另外兩個直接加在書的檔案裡。
 
+## 圖案
+
+所有圖案都先在 Figma 畫好，再匯出給前端使用，風格要統一。
+
+- 器皿、層板、燈、開關、圖示、Logo 都算。不要直接用 SVG、CSS 畫新圖案，也不要拿網路圖庫或 AI 生成的圖直接放進網站
+- 畫之前先看 Figma 裡現有的元件，照同一套風格：正面平視、剪紙感的不規則手剪邊緣、大地色、疊同一組材質。色票在 `src/lib/spine.ts`，材質和疊法在 `references/textures/README.md`
+- 要改圖案就回 Figma 改，再重新匯出蓋掉同名檔案，不要只改匯出的檔案
+- 匯出方式見 `src/assets/objects/README.md`
+- 例外：書背和沒有封面時的替代封面，是程式依每本書的資料產生的，維持現在的做法。要新增花樣或改樣式，一樣先在 Figma 畫
+
 ## 還沒決定的事
 
 構圖、小物和功能想法在 `docs/ideas.md`。使用者還在細調構圖，不要自行重畫圖案或改動首頁構圖。
