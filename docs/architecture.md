@@ -4,17 +4,23 @@
 
 ## 結論
 
-用 Astro 把書的文字檔產生成純 HTML，放在 GitHub Pages。每月 0 元。
+用 Astro 把書的文字檔產生成純 HTML，放在 Cloudflare Pages。每月 0 元。
 
 ```
-書的資料（Markdown 檔）→ Astro 建置 → 純 HTML → GitHub Pages
+書的資料（Markdown 檔）→ Astro 建置 → 純 HTML → Cloudflare Pages
         ↑
   AI agent 或 script 新增、修改
 ```
 
-網址是 https://books.wutingy.com 。網域 `wutingy.com` 在 GoDaddy，書櫃只用一筆紀錄：CNAME `books` → `wutingy.github.io`。不要動 `wutingy.com` 本身和 `film` 的紀錄。
+網址是 https://books.wutingy.com 。網域 `wutingy.com` 在 GoDaddy，書櫃只用一筆紀錄：CNAME `books` → `tins-bookshelf.pages.dev`。不要動 `wutingy.com` 本身和 `film` 的紀錄。
 
-推上 `main` 之後，GitHub Actions 會自動測試、建置、上線。沒有伺服器，也沒有資料庫。
+推上 `main` 之後，Cloudflare 會自動測試、建置、上線。推其他分支只會產生預覽網址，不影響正式網站。沒有伺服器，也沒有資料庫。
+
+Cloudflare 專案 `tins-bookshelf` 的設定：
+
+- 建置指令：`npm test && npm run check && npm run build`
+- 輸出資料夾：`dist`
+- 環境變數：`NODE_VERSION` = `24`
 
 ## 為什麼不直接手寫 HTML
 
@@ -24,12 +30,10 @@
 
 | 方案 | 費用 | repo | 適合 |
 |---|---|---|---|
-| **GitHub Pages（採用）** | 0 元 | 必須公開 | 跟現有的 side project 放一起，最少東西要管 |
-| Cloudflare Pages | 0 元 | 可以私人 | 不想公開原始碼，又不想付費 |
+| **Cloudflare Pages（採用）** | 0 元 | 可以私人 | 上線前能先看預覽網址 |
+| GitHub Pages | 0 元 | 必須公開 | 2026-12-24 先用過，https 憑證一直沒有核發，所以換掉 |
 | GitHub Pro＋Pages | 月費，以 GitHub 結帳頁為準 | 可以私人 | 想留在 GitHub 又要私人 repo |
 | 自訂網域 | 年費，依網域商而定 | 不限 | 想要自己的網址，以上方案都能加 |
-
-GitHub Pages 的限制是網站 1 GB、每月流量約 100 GB（[官方說明](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)）。書櫃只有文字和幾張插畫，用不到。
 
 公開 repo 代表原始碼、書單、介紹的修改紀錄都看得到。網站本來就公開，所以影響不大，但還沒想公開的草稿不要放進 repo。
 
