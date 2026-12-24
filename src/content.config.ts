@@ -25,6 +25,7 @@ const books = defineCollection({
     spineColor: z.enum(COLOR_NAMES).optional(),
     coverColor: z.enum(COLOR_NAMES).optional(),
     object: text.optional(),
+    passages: z.array(z.strictObject({ text, page: z.number().int().positive().optional() })).default([]),
     finished: z
       .union([z.number(), z.string(), z.date()])
       .refine((v) => readDate(v) !== null, '閱讀日期要寫成 2024、2024-05 或 2024-05-03')

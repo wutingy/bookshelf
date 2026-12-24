@@ -5,6 +5,7 @@ import { pickObjects } from '../src/lib/pick-object.ts';
 import { coverColor } from '../scripts/cover-color.ts';
 import { matches, normalize } from '../src/lib/search.ts';
 import { formatReadDate, readDate } from '../src/lib/read-date.ts';
+import { flowPassages, pagesOn, shortAuthor, spreadCount } from '../src/lib/passages.ts';
 import { inSections } from '../src/lib/sections.ts';
 import { contrast, hexToRgb, nearestColor, PALETTE, paintOf, spineOf, type ColorName } from '../src/lib/spine.ts';
 
@@ -110,4 +111,27 @@ test('閱讀日期可以只寫年、寫到月或寫到日，不存在的日期�
   assert.equal(formatReadDate(readDate('2024-05')!), '2024 年 5 月');
   assert.equal(formatReadDate(readDate(new Date('2024-05-03'))!), '2024 年 5 月 3 日');
   for (const bad of ['2024-13', '2024-02-30', '去年', '24', '']) assert.equal(readDate(bad), null, bad);
+});
+
+test('打開的書：外國作者只寫姓', () => {
+  assert.equal(shortAuthor('加布列．賈西亞．馬奎斯'), '馬奎斯');
+  assert.equal(shortAuthor('瑞內．雷澤比、大衛．齊爾柏'), '雷澤比、齊爾柏');
+  assert.equal(shortAuthor('吳明益'), '吳明益');
+});
+
+test('打開的書：段落之間空一行，放不下就整段移到下一頁，太長的才拆開', () => {
+  assert.deepEqual(flowPassages([4], 10), { gaps: [0], pages: 1 });
+  assert.deepEqual(flowPassages([4, 5], 10), { gaps: [0, 1], pages: 1 });
+  assert.deepEqual(flowPassages([4, 6], 10), { gaps: [0, 6], pages: 2 });
+  assert.deepEqual(flowPassages([10, 3], 10), { gaps: [0, 0], pages: 2 });
+  assert.deepEqual(flowPassages([2, 15], 10), { gaps: [0, 1], pages: 2 });
+});
+
+test('打開的書：每一頁剛好出現一次，由右往左讀', () => {
+  for (const single of [true, false])
+    for (let pages = 1; pages <= 8; pages++) {
+      const seen = Array.from({ length: spreadCount(pages, single) }, (_, i) => pagesOn(i, single)).flatMap(({ right, left }) => (right === undefined ? [left] : [right, left]));
+      assert.deepEqual(seen.slice(0, pages), Array.from({ length: pages }, (_, i) => i));
+      assert.ok(seen.length - pages <= 1);
+    }
 });

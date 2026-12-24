@@ -13,7 +13,7 @@ const { books, lean = false } = Astro.props;
   {
     books.map((book, i) => (
       <li class:list={['book', { lean: lean && i === books.length - 1 }]} data-search={searchText(book)} data-tags={JSON.stringify(book.data.tags)}>
-        <a href={bookHref(book)} aria-label={`${book.data.title}，${book.data.author}`}>
+        <a href={bookHref(book)} data-book={book.data.passages.length > 0 ? book.id : undefined} aria-label={`${book.data.title}，${book.data.author}`}>
           <Spine book={book} />
         </a>
       </li>

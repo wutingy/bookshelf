@@ -1,0 +1,60 @@
+---
+import button from '../assets/open-book/button.webp';
+import inside from '../assets/open-book/inside.webp';
+import left from '../assets/open-book/left.webp';
+import next from '../assets/open-book/next.webp';
+import previous from '../assets/open-book/previous.webp';
+import right from '../assets/open-book/right.webp';
+import type { Book } from '../lib/books';
+import { bookHref } from '../lib/books';
+import { shortAuthor } from '../lib/passages';
+import Cover from './Cover.astro';
+
+interface Props {
+  books: Book[];
+}
+const { books } = Astro.props;
+---
+
+{
+  books.map((book) => (
+    <template id={`passages-${book.id}`} data-href={bookHref(book)} data-title={book.data.title} data-name={`${shortAuthor(book.data.author)}・${book.data.spineTitle ?? book.data.title}`}>
+      <Cover book={book} />
+      {book.data.passages.map(({ text, page }) => <p data-page={page}>{text}</p>)}
+    </template>
+  ))
+}
+
+<dialog class="open-book" id="open-book">
+  <div class="ob-dim"></div>
+  <div class="ob-content">
+    <div class="ob-stage">
+      <div class="ob-book">
+        <div class="ob-spine" aria-hidden="true"></div>
+        <div class="ob-left"><img src={left.src} alt="" loading="lazy" /><div class="ob-text" aria-hidden="true"></div></div>
+        <div class="ob-right">
+          <img class="ob-inside" src={inside.src} alt="" loading="lazy" />
+          <img class="ob-paper" src={right.src} alt="" loading="lazy" />
+          <div class="ob-text" aria-hidden="true"></div>
+        </div>
+        <div class="ob-cover" aria-hidden="true">
+          <div class="ob-front"></div>
+          <img class="ob-back" src={inside.src} alt="" loading="lazy" />
+        </div>
+        <p class="ob-name" aria-hidden="true"></p>
+        <button class="ob-next" type="button" aria-label="下一頁"><img src={next.src} alt="" width="44" height="44" loading="lazy" /></button>
+        <button class="ob-previous" type="button" aria-label="上一頁"><img src={previous.src} alt="" width="44" height="44" loading="lazy" /></button>
+      </div>
+    </div>
+    <div class="visually-hidden ob-reader"></div>
+    <div class="ob-actions">
+      <button class="ob-close" type="button">放回書櫃</button>
+      <a class="ob-more" href="" style={`background-image:url(${button.src})`}>看詳細</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import { openBook } from '../lib/open-book';
+  openBook(document.querySelector<HTMLDialogElement>('#open-book')!, document.querySelector<HTMLElement>('#shelves')!);
+</script>

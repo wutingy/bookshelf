@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import BookGroup from '../components/BookGroup.astro';
+import OpenBook from '../components/OpenBook.astro';
 import LightSwitch from '../components/LightSwitch.astro';
 import ShelfObject from '../components/ShelfObject.astro';
 import { getShelves, href, inGroups, shelfLabel } from '../lib/books';
@@ -9,7 +10,9 @@ import { homeLamp, homeObjects } from '../lib/images';
 const lamp = homeLamp();
 const objects = homeObjects();
 let next = 0;
-const shelves = (await getShelves()).flatMap(({ name, sections }) => sections.map(({ sub, books }) => ({
+const all = await getShelves();
+const withPassages = all.flatMap(({ books }) => books).filter((book) => book.data.passages.length > 0);
+const shelves = all.flatMap(({ name, sections }) => sections.map(({ sub, books }) => ({
   name,
   label: shelfLabel(name, sub),
   groups: inGroups(books, 8).map((group) => {
@@ -59,6 +62,7 @@ const shelves = (await getShelves()).flatMap(({ name, sections }) => sections.ma
       placeSwitch();
     </script>
   </main>
+  {withPassages.length > 0 && <OpenBook books={withPassages} />}
   <footer class="footer"><a href={href('/credits/')}>素材來源</a></footer>
 </Layout>
 
