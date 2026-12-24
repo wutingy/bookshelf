@@ -1,6 +1,7 @@
 ---
 title: 百年孤寂
 author: 加布列．賈西亞．馬奎斯
+translator: 葉淑吟
 publisher: 皇冠
 year: 2018
 category: 文學

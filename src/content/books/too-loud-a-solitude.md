@@ -1,6 +1,7 @@
 ---
 title: 過於喧囂的孤獨
 author: 赫拉巴爾
+translator: 楊樂雲
 publisher: 大塊文化
 year: 2016
 category: 文學

@@ -24,7 +24,7 @@ interface Props {
   others: Book[];
 }
 const { book, others } = Astro.props;
-const { title, author, publisher, year, category, subcategory, tags, finished } = book.data;
+const { title, author, translator, publisher, year, category, subcategory, tags, finished } = book.data;
 const hasIntro = Boolean(book.body?.trim());
 const { Content } = await render(book);
 const [middle, end] = objectsOf(book);
@@ -39,6 +39,7 @@ const [left = [], right = []] = inGroups(others, 5);
       <h1>{title}</h1>
       <dl class="facts">
         <div><dt>作者</dt><dd>{author}</dd></div>
+        {translator && <div><dt>譯者</dt><dd>{translator}</dd></div>}
         {publisher && <div><dt>出版社</dt><dd>{publisher}</dd></div>}
         {year && <div><dt>年份</dt><dd>{year}</dd></div>}
         <div><dt>分類</dt><dd><a href={categoryHref(category)}>{shelfLabel(category, subcategory)}</a></dd></div>

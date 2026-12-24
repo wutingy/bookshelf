@@ -31,7 +31,7 @@ export async function getTags() {
 export const shelfLabel = (category: string, sub?: string) => (sub ? `${category}・${sub}` : category);
 
 export function searchText({ data: d }: Book): string {
-  return normalize([d.title, d.author, d.publisher, d.year, d.category, d.subcategory, ...d.tags].filter(Boolean).join(' '));
+  return normalize([d.title, d.author, d.translator, d.publisher, d.year, d.category, d.subcategory, ...d.tags].filter(Boolean).join(' '));
 }
 
 /** Splits a long category into even groups, so there is room for an object between them. */

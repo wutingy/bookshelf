@@ -14,6 +14,7 @@ const books = defineCollection({
     title: text,
     spineTitle: text.optional(),
     author: text,
+    translator: text.optional(),
     publisher: text.optional(),
     year: z.number().int().min(1000).max(2100).optional(),
     category: z.enum(categories as [string, ...string[]]),

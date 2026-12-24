@@ -1,6 +1,7 @@
 ---
 title: 毒木聖經
 author: 芭芭拉．金索沃
+translator: 張竝
 publisher: 果力文化
 year: 2018
 category: 文學

@@ -1,6 +1,7 @@
 ---
 title: 行過地獄之路
 author: 理查．費納根
+translator: 何穎怡
 publisher: 時報出版
 year: 2017
 category: 文學

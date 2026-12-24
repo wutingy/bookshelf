@@ -13,7 +13,7 @@ let values;
 try {
   ({ values } = parseArgs({
     options: {
-      slug: string, title: string, 'spine-title': string, author: string, publisher: string, year: string,
+      slug: string, title: string, 'spine-title': string, author: string, translator: string, publisher: string, year: string,
       category: string, sub: string, tags: string, pages: string, format: string, cover: string, 'spine-color': string, finished: string,
     },
   }));
@@ -50,6 +50,7 @@ const data = {
   title,
   spineTitle: v['spine-title'],
   author,
+  translator: v.translator,
   publisher: v.publisher,
   year: int('year'),
   category,

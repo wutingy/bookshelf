@@ -1,6 +1,7 @@
 ---
 title: 美國佬
 author: 奇瑪曼達．恩格茲．阿迪契
+translator: 施清真
 publisher: 木馬文化
 year: 2022
 category: 文學

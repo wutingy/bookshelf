@@ -1,6 +1,7 @@
 ---
 title: 我有破壞自己的權利
 author: 金英夏
+translator: 薛舟、徐麗紅
 publisher: 漫遊者文化
 year: 2018
 category: 文學
