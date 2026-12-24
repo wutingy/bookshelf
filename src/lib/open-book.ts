@@ -1,8 +1,8 @@
 import { flowPassages, pagesOn, spreadCount } from './passages';
 
 const HALF = { width: 491, height: 674 };
-const OPEN_MS = 1300;
-const CLOSE_MS = 1000;
+const OPEN_MS = 1700;
+const CLOSE_MS = 1300;
 /** Where pulling out ends and where the cover starts to open, as parts of OPEN_MS. */
 const PULLED = 0.19;
 const FACING = 0.54;
@@ -32,8 +32,8 @@ export function openBook(dialog: HTMLDialogElement, shelves: HTMLElement) {
     return u;
   }
 
-  function setText(u: number, big: boolean) {
-    const size = single ? (big ? 17 : 16) : big ? Math.max(17, 20 * u) : Math.max(15, 17 * u);
+  function setText(u: number) {
+    const size = single ? 15 : Math.max(14, 15 * u);
     const pitch = Math.round(size * 1.95);
     const chars = Math.max(4, Math.floor(((single ? 510 : 472) * u) / (size * 1.3)));
     const perPage = Math.max(1, Math.floor(((single ? 345 : 372) * u) / pitch));
@@ -68,9 +68,7 @@ export function openBook(dialog: HTMLDialogElement, shelves: HTMLElement) {
 
   function layout() {
     const u = setSize();
-    let pages = setText(u, passages.length === 1);
-    if (passages.length === 1 && pages > 1) pages = setText(u, false);
-    spreads = spreadCount(pages, single);
+    spreads = spreadCount(setText(u), single);
     spread = Math.min(spread, spreads - 1);
     showSpread();
   }
