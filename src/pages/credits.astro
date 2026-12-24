@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const SITE = 'https://www.toptal.com/designers/subtlepatterns/';
+const textures = [
+  ['Natural Paper', 'Mihaela Hinayon', '牆面'],
+  ['Mocha Grunge', 'Joel Klein', '書、器皿'],
+  ['Rocky Wall', 'Projecteightyfive', '書、器皿'],
+  ['Dark Wall', 'Atle Mo', '書、器皿'],
+  ['Subtle Grunge', 'Breezi', '書、器皿'],
+  ['Old Wall', 'Bartosz Kaszubowski', '書、器皿'],
+  ['Light Paper Fibers', 'Jorge Fuentes', '書、器皿'],
+  ['Snow', 'Atle Mo', '書、器皿'],
+  ['Black Paper', 'Atle Mo', '書、器皿'],
+];
+---
+
+<Layout title="素材來源">
+  <main id="main" class="page prose">
+    <h1>素材來源</h1>
+    <h2>Subtle Patterns</h2>
+    <p>
+      下面的材質來自 <a href={SITE}>Subtle Patterns</a>，經 <a href="https://www.transparenttextures.com/">Transparent Textures</a> 下載，授權是
+      <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.zh-hant">CC BY-SA 3.0</a>。除了牆面，其他都改成白色再疊在顏色上，改過的材質圖同樣以 CC BY-SA 3.0 分享。
+    </p>
+    <table>
+      <thead><tr><th>材質</th><th>作者</th><th>用在哪裡</th></tr></thead>
+      <tbody>{textures.map(([name, author, use]) => <tr><td lang="en">{name}</td><td lang="en">{author}</td><td>{use}</td></tr>)}</tbody>
+    </table>
+    <h2>其他</h2>
+    <p>層板木紋、紙張摺痕和部分器皿的材質，改自 <a href="https://ambientcg.com/">ambientCG</a> 的 CC0 素材。</p>
+    <p>字型是 <a href="https://github.com/lxgw/LxgwWenkaiTC">霞鶩文楷 TC</a> 和 <a href="https://fonts.google.com/noto/specimen/Noto+Sans+TC">Noto Sans TC</a>，授權是 SIL Open Font License 1.1。</p>
+    <p>書封的版權屬於各出版社，只用來介紹書。</p>
+  </main>
+</Layout>

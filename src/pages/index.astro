@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BookGroup from '../components/BookGroup.astro';
+import ShelfObject from '../components/ShelfObject.astro';
+import { getShelves, href, inGroups, shelfLabel } from '../lib/books';
+import { homeObjects } from '../lib/images';
+
+const objects = homeObjects();
+let next = 0;
+const shelves = (await getShelves()).flatMap(({ name, sections }) => sections.map(({ sub, books }) => ({
+  name,
+  label: shelfLabel(name, sub),
+  groups: inGroups(books, 8).map((group) => {
+    const i = next++;
+    return { books: group, lean: i % 2 === 0 && group.length > 3, object: objects[i] };
+  }),
+})));
+---
+
+<Layout current="home">
+  <main id="main" class="wall">
+    <h1 class="visually-hidden">書櫃</h1>
+    <p class="status" role="status" id="status"></p>
+    <ul class="shelves" id="shelves">
+      {
+        shelves.map(({ name, label, groups }) => (
+          <li class="shelf" data-shelf={name}>
+            {groups.map(({ books, lean, object }, i) => (
+              <>
+                <div class="group">
+                  {i === 0 && <h2 class="shelf-label">{label}</h2>}
+                  <BookGroup books={books} lean={lean} />
+                </div>
+                {object && <ShelfObject object={object} />}
+              </>
+            ))}
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+  <footer class="footer"><a href={href('/credits/')}>素材來源</a></footer>
+</Layout>
+
+<script>
+  import { matches } from '../lib/search';
+
+  const input = document.querySelector<HTMLInputElement>('.search input')!;
+  const status = document.querySelector<HTMLElement>('#status')!;
+  const shelves = [...document.querySelectorAll<HTMLElement>('.shelf')];
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-filter-category]')];
+  const home = links[0]!.pathname;
+
+  const read = () => {
+    const p = new URLSearchParams(location.search);
+    return { q: p.get('q')?.trim() ?? '', category: p.get('category') ?? '', tag: p.get('tag') ?? '' };
+  };
+
+  /** An object that wrapped onto the next row, away from the books before it, would stand alone. */
+  function tidy() {
+    const all = document.querySelectorAll<HTMLElement>('.object');
+    for (const object of all) object.classList.remove('no-room');
+    for (const object of all) {
+      const before = [...object.closest('.shelf')!.querySelectorAll<HTMLElement>('.book:not([hidden])')]
+        .filter((book) => book.compareDocumentPosition(object) & Node.DOCUMENT_POSITION_FOLLOWING)
+        .at(-1);
+      if (before && object.offsetHeight && object.getBoundingClientRect().top >= before.getBoundingClientRect().bottom - 8) object.classList.add('no-room');
+    }
+  }
+  addEventListener('resize', tidy);
+
+  function render() {
+    const { q, category, tag } = read();
+    const filtering = Boolean(q || category || tag);
+    let total = 0;
+    for (const shelf of shelves) {
+      let shown = 0;
+      for (const book of shelf.querySelectorAll<HTMLElement>('.book')) {
+        const ok =
+          (!category || shelf.dataset['shelf'] === category) &&
+          (!tag || (JSON.parse(book.dataset['tags']!) as string[]).includes(tag)) &&
+          matches(book.dataset['search']!, q);
+        book.hidden = !ok;
+        if (ok) shown++;
+      }
+      for (const group of shelf.querySelectorAll<HTMLElement>('.group')) group.hidden = !group.querySelector('.book:not([hidden])');
+      shelf.hidden = shown === 0;
+      total += shown;
+    }
+    document.body.classList.toggle('filtering', filtering);
+    document.body.classList.toggle('searching', Boolean(q || tag));
+    tidy();
+    for (const a of links) {
+      if (a.dataset['filterCategory'] === category) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    }
+    if (document.activeElement !== input) input.value = q;
+
+    status.replaceChildren();
+    if (!filtering) return;
+    const what = [category, tag && `標籤「${tag}」`, q && `「${q}」`].filter(Boolean).join('、');
+    status.append(total ? `${what}，共 ${total} 本。` : `${what}，找不到書。`);
+    const clear = document.createElement('a');
+    clear.href = home;
+    clear.textContent = '看全部';
+    clear.dataset['clear'] = '';
+    status.append(clear);
+  }
+
+  function go(params: Record<string, string>, replace = false) {
+    const p = new URLSearchParams(Object.entries(params).filter(([, v]) => v));
+    const url = home + (p.size ? `?${p}` : '');
+    history[replace ? 'replaceState' : 'pushState'](null, '', url);
+    render();
+  }
+
+  input.addEventListener('input', () => {
+    const { category, tag } = read();
+    go({ category, tag, q: input.value.trim() }, true);
+  });
+  input.form!.addEventListener('submit', (e) => {
+    e.preventDefault();
+    input.blur();
+  });
+  document.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    const a = (e.target as Element).closest<HTMLAnchorElement>('[data-filter-category], [data-clear]');
+    if (!a) return;
+    e.preventDefault();
+    input.value = '';
+    go({ category: a.dataset['filterCategory'] ?? '' });
+  });
+  addEventListener('popstate', render);
+  render();
+</script>

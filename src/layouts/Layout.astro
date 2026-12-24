@@ -1,0 +1,31 @@
+---
+import '@fontsource/noto-sans-tc/400.css';
+import '@fontsource/noto-sans-tc/500.css';
+import '@fontsource/lxgw-wenkai-tc/700.css';
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+
+interface Props {
+  title?: string;
+  current?: 'home' | 'tags';
+  category?: string;
+}
+const { title, current, category } = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title}｜我的書櫃` : '我的書櫃'}</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%233D5266' d='M4 5h7v20H4z'/%3E%3Cpath fill='%2399483A' d='M12 8h7v17h-7z'/%3E%3Cpath fill='%23CC983A' d='M20 4h7v21h-7z'/%3E%3Cpath fill='%235A4331' d='M2 25h28v4H2z'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到主要內容</a>
+    <div class="room">
+      <SiteHeader current={current} category={category} />
+      <slot />
+    </div>
+  </body>
+</html>

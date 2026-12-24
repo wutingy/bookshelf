@@ -1,0 +1,25 @@
+---
+import type { Book } from '../lib/books';
+import { spineOf } from '../lib/spine';
+import Paint from './Paint.astro';
+
+interface Props {
+  book: Book;
+}
+const s = spineOf(Astro.props.book.data);
+const w = s.width;
+---
+
+<span class:list={['spine', { upright: s.upright, two: s.lines === 2, white: s.color === '白' }]} style={`width:${w}px;height:${s.height}px;font-size:${s.fontSize}px;color:${s.ink}`}>
+  <Paint paint={s.paint} fill={s.fill} />
+  {
+    s.motif !== 'none' && (
+      <svg class="motif" viewBox={`0 0 ${w} 42`} width={w} height="42" aria-hidden="true" fill="currentColor">
+        {s.motif === 'band' && <path opacity="0.3" d={`M1 1.2 ${w - 1} .8V16L1 17.4z`} />}
+        {s.motif === 'lines' && <path opacity="0.6" d={`M2 3 ${w - 2} 2v2.1L2 5zM2 9.6l${w - 4} .8v2.2L2 11.6zM2 17l${w - 4}-.6v2.1L2 19z`} />}
+        {s.motif === 'pair' && <path opacity="0.6" d={`M2 6l${w - 4}-.8v2.2L2 8zM2 13.4l${w - 4} .5V16L2 15.6z`} />}
+      </svg>
+    )
+  }
+  <span class="spine-text">{s.text}</span>
+</span>

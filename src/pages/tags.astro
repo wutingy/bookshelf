@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getTags, href, tagHref } from '../lib/books';
+
+const tags = await getTags();
+---
+
+<Layout title="標籤" current="tags">
+  <main id="main" class="page">
+    <h1>標籤</h1>
+    <ul class="tag-list">
+      {tags.map(({ name, total }) => <li><a href={tagHref(name)}><span class="tag-name">{name}</span><span class="count">{total} 本</span></a></li>)}
+    </ul>
+  </main>
+  <footer class="footer"><a href={href('/credits/')}>素材來源</a></footer>
+</Layout>

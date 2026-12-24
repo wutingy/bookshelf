@@ -1,0 +1,13 @@
+{
+  "home": ["round-lamp", "dried-quinoa", "moka-pot", "antler", "shallow-basket", "grinder", "stacked-bowls", "striped-planter", "blue-cup", "teapot"],
+  "hanging": ["round-lamp", "long-lamp", "straw-lamp", "dried-quinoa"],
+  "homeScale": {
+    "antler": 1.2,
+    "grinder": 0.95,
+    "moka-pot": 0.73,
+    "stacked-bowls": 0.89,
+    "striped-planter": 0.8,
+    "blue-cup": 0.73,
+    "shallow-basket": 1.05
+  }
+}

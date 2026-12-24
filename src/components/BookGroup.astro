@@ -1,0 +1,22 @@
+---
+import { bookHref, searchText, type Book } from '../lib/books';
+import Spine from './Spine.astro';
+
+interface Props {
+  books: Book[];
+  lean?: boolean;
+}
+const { books, lean = false } = Astro.props;
+---
+
+<ul class="books">
+  {
+    books.map((book, i) => (
+      <li class:list={['book', { lean: lean && i === books.length - 1 }]} data-search={searchText(book)} data-tags={JSON.stringify(book.data.tags)}>
+        <a href={bookHref(book)} aria-label={`${book.data.title}，${book.data.author}`}>
+          <Spine book={book} />
+        </a>
+      </li>
+    ))
+  }
+</ul>

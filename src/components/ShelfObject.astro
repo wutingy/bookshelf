@@ -1,0 +1,10 @@
+---
+import type { ShelfObject } from '../lib/images';
+
+interface Props {
+  object: ShelfObject;
+}
+const { src, width, height, hanging } = Astro.props.object;
+---
+
+<img class:list={['object', { hanging }]} src={src} alt="" width={width} height={height} style={hanging ? undefined : `--h:${height}px`} />

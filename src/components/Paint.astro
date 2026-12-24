@@ -1,0 +1,11 @@
+---
+import type { Paint } from '../lib/spine';
+
+interface Props {
+  paint: Paint;
+  fill: string;
+}
+const { paint, fill } = Astro.props;
+---
+
+<span class={`paint t-${paint.texture}`} style={`background-color:${fill};clip-path:${paint.outline};--o:${paint.opacity};--at:${paint.offset}`}></span>
