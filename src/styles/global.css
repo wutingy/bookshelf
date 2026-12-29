@@ -125,10 +125,10 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 5; background: #0
 .ob-text { position: absolute; top: calc(var(--u) * 71px); width: var(--text-width); height: var(--text-height); overflow: hidden; }
 .ob-left .ob-text { right: calc(var(--u) * 41px); }
 .ob-right .ob-text { right: calc(var(--u) * 79px); }
-.ob-flow { position: absolute; top: 0; right: 0; height: 100%; width: max-content; writing-mode: vertical-rl; font-size: var(--size); line-height: var(--pitch); letter-spacing: 0.3em; line-break: strict; }
+.ob-flow { position: absolute; top: 0; right: 0; height: 100%; width: max-content; writing-mode: vertical-rl; font-size: var(--size); line-height: var(--pitch); letter-spacing: 0.12em; line-break: strict; }
 .ob-flow p { margin: 0; white-space: pre-line; }
 .ob-folio { display: block; writing-mode: horizontal-tb; width: var(--pitch); height: 54px; font-size: 12px; line-height: 17px; letter-spacing: 0; text-align: center; color: var(--ink-soft); }
-.ob-name { position: absolute; left: calc(100% + var(--u) * 422px); bottom: calc(var(--u) * 35px); margin: 0; writing-mode: vertical-rl; font-size: 12px; line-height: 20px; letter-spacing: 0.29em; white-space: nowrap; }
+.ob-name { position: absolute; left: calc(100% + var(--u) * 422px); bottom: calc(var(--u) * 35px); margin: 0; writing-mode: vertical-rl; font-size: 12px; line-height: 20px; letter-spacing: 0.12em; white-space: nowrap; }
 .open-book button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 .ob-next, .ob-previous { position: absolute; bottom: calc(var(--u) * 35px); transition: translate 0.18s ease-out; }
 .ob-next { left: calc(var(--u) * 61px); }

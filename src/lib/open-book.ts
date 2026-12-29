@@ -6,6 +6,8 @@ const CLOSE_MS = 1300;
 /** Where pulling out ends and where the cover starts to open, as parts of OPEN_MS. */
 const PULLED = 0.19;
 const FACING = 0.54;
+/** One character with its letter-spacing, in em. Matches .ob-flow in global.css. */
+const CHAR = 1.12;
 
 export function openBook(dialog: HTMLDialogElement, shelves: HTMLElement) {
   const $ = <T extends HTMLElement>(selector: string) => dialog.querySelector<T>(selector)!;
@@ -35,13 +37,13 @@ export function openBook(dialog: HTMLDialogElement, shelves: HTMLElement) {
   function setText(u: number) {
     const size = single ? 15 : Math.max(14, 15 * u);
     const pitch = Math.round(size * 1.95);
-    const chars = Math.max(4, Math.floor(((single ? 510 : 472) * u) / (size * 1.3)));
+    const chars = Math.max(4, Math.floor(((single ? 510 : 472) * u) / (size * CHAR)));
     const perPage = Math.max(1, Math.floor(((single ? 345 : 372) * u) / pitch));
     pageWidth = perPage * pitch;
     dialog.style.setProperty('--size', `${size}px`);
     dialog.style.setProperty('--pitch', `${pitch}px`);
     dialog.style.setProperty('--text-width', `${pageWidth}px`);
-    dialog.style.setProperty('--text-height', `${Math.ceil(chars * size * 1.3) + 1}px`);
+    dialog.style.setProperty('--text-height', `${Math.ceil(chars * size * CHAR) + 1}px`);
 
     const flow = document.createElement('div');
     flow.className = 'ob-flow';
