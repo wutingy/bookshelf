@@ -11,6 +11,7 @@ tags:
   - 日本
 pages: 240
 format: 大開本
+finished: 2016
 coverColor: 骨白
 ---
 

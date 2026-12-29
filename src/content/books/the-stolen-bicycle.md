@@ -10,6 +10,7 @@ tags:
   - 台灣
 pages: 416
 format: 一般
+finished: 2016
 coverColor: 骨白
 passages:
   - text: 如果你直視太陽太久，眼睛就會留下傷痕。

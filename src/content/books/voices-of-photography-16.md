@@ -8,6 +8,7 @@ category: 攝影與紀實
 tags:
   - 雜誌
   - 台灣
+finished: 2016
 coverColor: 駝色
 ---
 
