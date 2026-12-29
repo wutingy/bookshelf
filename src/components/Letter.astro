@@ -1,5 +1,6 @@
 ---
 import bottom from '../assets/letter/bottom.webp';
+import fold from '../assets/letter/fold.webp';
 import folded from '../assets/letter/folded.webp';
 import middle1 from '../assets/letter/middle-1.webp';
 import middle2 from '../assets/letter/middle-2.webp';
@@ -8,8 +9,8 @@ import top from '../assets/letter/top.webp';
 
 <details class="letter">
   <summary>
-    <span class="letter-folded" style={`background-image:url(${folded.src})`}><span>心得</span></span>
-    <span class="letter-close">摺起來</span>
+    <span class="letter-folded" style={`background-image:url(${folded.src})`}><span class="visually-hidden">心得</span></span>
+    <img class="letter-close" src={fold.src} alt="摺起來" title="摺起來" width="44" height="44" />
   </summary>
   <div class="letter-sheet">
     <div class="letter-strips" aria-hidden="true"></div>
