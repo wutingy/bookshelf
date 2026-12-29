@@ -1,0 +1,26 @@
+---
+import bottom from '../assets/letter/bottom.webp';
+import folded from '../assets/letter/folded.webp';
+import middle1 from '../assets/letter/middle-1.webp';
+import middle2 from '../assets/letter/middle-2.webp';
+import top from '../assets/letter/top.webp';
+---
+
+<details class="letter">
+  <summary>
+    <span class="letter-folded" style={`background-image:url(${folded.src})`}><span>心得</span></span>
+    <span class="letter-close">摺起來</span>
+  </summary>
+  <div class="letter-sheet">
+    <div class="letter-strips" aria-hidden="true"></div>
+    <div class="letter-text"><slot /></div>
+  </div>
+  <div class="letter-preload" hidden>
+    {[top, middle1, middle2, bottom].map((image) => <img src={image.src} alt="" loading="lazy" />)}
+  </div>
+</details>
+
+<script>
+  import { foldLetter } from '../lib/letter';
+  for (const letter of document.querySelectorAll<HTMLDetailsElement>('.letter')) foldLetter(letter);
+</script>
