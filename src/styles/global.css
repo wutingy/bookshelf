@@ -175,11 +175,11 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 5; background: #0
 .facts dd { margin: 0; }
 .facts a, .back, .status a { text-underline-offset: 5px; text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
 .tags { display: flex; flex-wrap: wrap; gap: 0 24px; }
-.letter { position: relative; width: min(100%, 620px); margin-top: 40px; }
+.letter { position: relative; width: min(100%, 500px); margin-top: 40px; }
 .letter[open] { padding-bottom: 64px; }
 .letter summary { width: max-content; max-width: 100%; list-style: none; cursor: pointer; }
 .letter summary::-webkit-details-marker { display: none; }
-.letter-folded { display: block; width: min(310px, 50vw); aspect-ratio: 620 / 440; background: center / 100% 100% no-repeat; filter: drop-shadow(1px 3px 5px rgb(43 33 26 / 0.3)); transition: translate 0.18s ease-out, rotate 0.18s ease-out; }
+.letter-folded { display: block; width: min(250px, 50vw - 20px); aspect-ratio: 620 / 440; background: center / 100% 100% no-repeat; filter: drop-shadow(1px 3px 5px rgb(43 33 26 / 0.3)); transition: translate 0.18s ease-out, rotate 0.18s ease-out; }
 .letter summary:is(:hover, :focus-visible) .letter-folded { translate: 0 -4px; rotate: -1deg; }
 .letter-close { display: none; transition: translate 0.18s ease-out; }
 .letter summary:hover .letter-close { translate: 0 -4px; }
@@ -200,7 +200,7 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 5; background: #0
 .letter-strip.middle-1 .letter-face { background-image: url('../assets/letter/middle-1.webp'); }
 .letter-strip.middle-2 .letter-face { background-image: url('../assets/letter/middle-2.webp'); }
 .letter-strip.bottom .letter-face { background-image: url('../assets/letter/bottom.webp'); }
-.letter-text { position: relative; padding: clamp(36px, 9%, 56px) clamp(26px, 9%, 56px); color: #6f665c; font-size: 15px; line-height: 1.9; }
+.letter-text { position: relative; padding: clamp(34px, 9%, 44px) clamp(26px, 9%, 44px); color: #6f665c; font-size: 15px; line-height: 1.9; }
 .letter-text > :first-child { margin-top: 0; }
 .letter-text > :last-child { margin-bottom: 0; }
 .letter-text p { margin: 0 0 16px; }

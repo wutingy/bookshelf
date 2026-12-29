@@ -7,15 +7,17 @@ export interface Strip {
   turned: boolean;
 }
 
-/** The strips that make a sheet tall enough for its text. */
-export function stripsFor(textHeight: number, stripHeight: number): Strip[] {
-  const count = Math.max(2, Math.ceil(textHeight / stripHeight));
+/** How far a strip may be flattened before its creases look squashed. */
+const FLATTEST = 0.65;
+
+/** The strips that make a sheet as tall as its text. Each is stretched or flattened a little, so no blank paper is left below. */
+export function stripsFor(textHeight: number, naturalHeight: number): { strips: Strip[]; height: number } {
+  const count = Math.max(2, Math.round(textHeight / naturalHeight));
+  const height = Math.max(textHeight / count, naturalHeight * FLATTEST);
   const middles = Array.from({ length: count - 2 }, (_, i): Strip => ({ image: i % 2 ? 'middle-2' : 'middle-1', turned: i % 4 > 1 }));
-  return [{ image: 'top', turned: false }, ...middles, { image: 'bottom', turned: false }];
+  return { strips: [{ image: 'top', turned: false }, ...middles, { image: 'bottom', turned: false }], height };
 }
 
-/** How far the empty margin under the text may run past the sheet before another strip is added. */
-const SLACK = 16;
 const EASE = 'cubic-bezier(.4, 0, .2, 1)';
 const SIDE_MS = 420;
 const STRIP_MS = 380;
@@ -29,8 +31,7 @@ export function foldLetter(letter: HTMLDetailsElement) {
   function layout() {
     const width = sheet.offsetWidth;
     if (!width) return;
-    const height = Math.round(width / STRIP_RATIO);
-    const wanted = stripsFor(text.offsetHeight - SLACK, height);
+    const { strips: wanted, height } = stripsFor(text.offsetHeight, width / STRIP_RATIO);
     sheet.style.height = `${height * wanted.length}px`;
     if (strips.childElementCount !== wanted.length) {
       strips.replaceChildren(...wanted.map(({ image, turned }, i) => {
@@ -64,7 +65,7 @@ export function foldLetter(letter: HTMLDetailsElement) {
     const [first, ...rest] = [...strips.children] as HTMLElement[];
     const step = Math.min(240, 900 / rest.length);
     const total = SIDE_MS + step * (rest.length - 1) + STRIP_MS;
-    const height = first!.offsetHeight;
+    const height = sheet.offsetWidth / STRIP_RATIO;
     const options: KeyframeAnimationOptions = { duration: total, direction, fill: 'both', playbackRate: direction === 'normal' ? 1 : 1.4 };
     const turn = (el: Element, from: string, start: number, length: number) => {
       const [a, b] = [start / total, Math.min(1, (start + length) / total)];
@@ -78,11 +79,13 @@ export function foldLetter(letter: HTMLDetailsElement) {
     };
     letter.classList.add('moving');
     const running = [
+      // The folded letter keeps its own shape, so the first strip grows from that.
+      first!.animate([{ transform: `scaleY(${height / first!.offsetHeight})`, offset: 0, easing: EASE }, { transform: 'none', offset: SIDE_MS / total }, { transform: 'none', offset: 1 }], options),
       turn(first!.querySelector('.right')!, 'rotateY(-180deg)', 0, SIDE_MS),
       ...rest.map((strip, i) => turn(strip, 'rotateX(180deg)', SIDE_MS + i * step, STRIP_MS)),
       sheet.animate([
         { height: `${height}px`, offset: 0 },
-        { height: `${height}px`, offset: SIDE_MS / total, easing: EASE },
+        { height: `${first!.offsetHeight}px`, offset: SIDE_MS / total, easing: EASE },
         { height: sheet.style.height, offset: 1 },
       ], options),
       text.animate([{ opacity: 0, offset: 0 }, { opacity: 0, offset: 0.72 }, { opacity: 1, offset: 1 }], options),
